@@ -36,11 +36,16 @@ jobs:
           cat > "$ROOTFS/etc/wsl.conf" <<'EOF'
           [automount]
           enabled=true
+          mountFsTab=false
+          options="uid=1000,gid=1000"
           root=/mnt/
 
           [interop]
           enabled=false
           appendWindowsPath=false
+          EOF
+
+          cat > "$ROOTFS/etc/fstab" <<'EOF'
           EOF
 
           # ---- /etc/wsl-distribution.conf ----
