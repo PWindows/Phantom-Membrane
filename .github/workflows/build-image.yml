@@ -1,0 +1,67 @@
+name: Private Debian image candidate
+
+on:
+  workflow_dispatch:
+    inputs:
+      tools_commit:
+        description: Reviewed full PWindows/Phantom-Tools commit SHA
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.event.repository.private
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      TOOLS_COMMIT: ${{ inputs.tools_commit }}
+    steps:
+      - name: Require an immutable guest revision
+        run: '[[ "$TOOLS_COMMIT" =~ ^[a-f0-9]{40}$ ]]'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: recipe
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: PWindows/Phantom-Tools
+          ref: ${{ inputs.tools_commit }}
+          token: ${{ secrets.PHANTOM_TOOLS_READ_TOKEN || github.token }}
+          path: tools
+          sparse-checkout: provision/guest
+          persist-credentials: false
+      - name: Install appliance tools on the disposable runner
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends python3-guestfs guestfish libguestfs-tools qemu-utils linux-image-generic
+          sudo chmod a+r /boot/vmlinuz-*
+      - name: Test and verify all downloads
+        run: |
+          test "$(git -C tools rev-parse HEAD)" = "$TOOLS_COMMIT"
+          for script in recipe/build.sh recipe/builder/*.sh tools/provision/guest/*.sh; do bash -n "$script"; done
+          /usr/bin/python3 -B -m unittest discover -s recipe/tests -v
+          /usr/bin/python3 -B recipe/builder/build.py fetch "$RUNNER_TEMP/cache"
+      - name: Build and audit offline
+        env:
+          MEMBRANE_OFFLINE: '1'
+        run: |
+          export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+          bash recipe/build.sh "$PWD/tools/provision/guest" "$RUNNER_TEMP/candidate" "$RUNNER_TEMP/cache"
+          jq -e --arg recipe "$GITHUB_SHA" --arg tools "$TOOLS_COMMIT" '
+            .recipeCommit == $recipe and .recipeDirty == false and
+            .supportedTools.commit == $tools and .guestDirty == false
+          ' "$RUNNER_TEMP/candidate/manifest.json"
+      - name: Retain unsigned candidate privately
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: membrane-candidate-${{ github.sha }}-${{ inputs.tools_commit }}
+          path: |
+            ${{ runner.temp }}/candidate/manifest.json
+            ${{ runner.temp }}/candidate/packages.txt
+            ${{ runner.temp }}/candidate/membrane.vhdx.gz
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error

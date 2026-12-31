@@ -1,4 +1,4 @@
-name: Build Phantom Membrane rootfs (from scratch)
+name: Legacy WSL rootfs (Phantom Membrane)
 
 on:
   push:

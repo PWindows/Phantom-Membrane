@@ -1,0 +1,90 @@
+{
+  "packages": {
+    "containerd.io": {
+      "installedKiB": 87123,
+      "repository": "docker",
+      "sha256": "2980f0c5ed7b2f2166032c378a1f9b51ffe06a69cdfc8b4a7f3c7d4d3e2c6bed",
+      "url": "https://download.docker.com/linux/debian/dists/trixie/pool/stable/amd64/containerd.io_2.4.3-1~debian.13~trixie_amd64.deb",
+      "version": "2.4.3-1~debian.13~trixie"
+    },
+    "docker-buildx-plugin": {
+      "installedKiB": 73505,
+      "repository": "docker",
+      "sha256": "23ce9f5e567db2c482c4d62d9e3816d6adc27776b1459905ecfef89bbee52008",
+      "url": "https://download.docker.com/linux/debian/dists/trixie/pool/stable/amd64/docker-buildx-plugin_0.39.1-1~debian.13~trixie_amd64.deb",
+      "version": "0.39.1-1~debian.13~trixie"
+    },
+    "docker-ce": {
+      "installedKiB": 113701,
+      "repository": "docker",
+      "sha256": "7ad5e9909874f635e438baa83a7033f1b5cb20d713a15eae73e930b82fb70cef",
+      "url": "https://download.docker.com/linux/debian/dists/trixie/pool/stable/amd64/docker-ce_29.9.3-1~debian.13~trixie_amd64.deb",
+      "version": "5:29.9.3-1~debian.13~trixie"
+    },
+    "docker-ce-cli": {
+      "installedKiB": 46525,
+      "repository": "docker",
+      "sha256": "d75fe7383c11d1399736f937b2146019f0b38801c96358664dd3c85ca97188f0",
+      "url": "https://download.docker.com/linux/debian/dists/trixie/pool/stable/amd64/docker-ce-cli_29.9.3-1~debian.13~trixie_amd64.deb",
+      "version": "5:29.9.3-1~debian.13~trixie"
+    },
+    "hyperv-daemons": {
+      "installedKiB": 1709,
+      "repository": "security",
+      "sha256": "08482667588c1a0ad805d20ac2fc0285326872790dfcd4fa7f04f50d694526cd",
+      "url": "https://deb.debian.org/debian-security/pool/updates/main/l/linux/hyperv-daemons_6.12.123-1_amd64.deb",
+      "version": "6.12.123-1"
+    },
+    "libjansson4": {
+      "installedKiB": 100,
+      "repository": "debian",
+      "sha256": "60707a62fe6c1228c3389b12a13ca4efd76defc5532473e547a29e99cf7d2a6e",
+      "url": "https://deb.debian.org/debian/pool/main/j/jansson/libjansson4_2.14-2+b3_amd64.deb",
+      "version": "2.14-2+b3"
+    },
+    "libnftables1": {
+      "installedKiB": 1054,
+      "repository": "debian",
+      "sha256": "c7cbee3dce8452ae5c3c4269f6f52e96b896d36a46ea3c490e0e11e8ff359896",
+      "url": "https://deb.debian.org/debian/pool/main/n/nftables/libnftables1_1.1.3-1_amd64.deb",
+      "version": "1.1.3-1"
+    },
+    "nftables": {
+      "installedKiB": 185,
+      "repository": "debian",
+      "sha256": "2ddfa61baaf3a76e2c499db9e521ba6affb226f85af0b6fef739f346ac5f0c39",
+      "url": "https://deb.debian.org/debian/pool/main/n/nftables/nftables_1.1.3-1_amd64.deb",
+      "version": "1.1.3-1"
+    },
+    "sudo": {
+      "installedKiB": 6721,
+      "repository": "security",
+      "sha256": "890f4df01c8d753988a4a11a950a34f7e8537e5406605b5451f6293efa4f94af",
+      "url": "https://deb.debian.org/debian-security/pool/updates/main/s/sudo/sudo_1.9.16p2-3+deb13u9_amd64.deb",
+      "version": "1.9.16p2-3+deb13u9"
+    }
+  },
+  "repositories": {
+    "debian": {
+      "date": "Sat, 21 Nov 2026 09:15:44 UTC",
+      "inReleaseSha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+      "indexSha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+      "signedBy": "04B54C3CDCA79751B16BC6B5225629DF75B188BD",
+      "url": "https://deb.debian.org/debian/dists/trixie"
+    },
+    "docker": {
+      "date": "Wed, 16 Dec 2026 22:46:40 +0000",
+      "inReleaseSha256": "f77721546580ee7f9c33618841f939803fb16126f609cba55cd0097a1d9e18cc",
+      "indexSha256": "5c333588f4091103f1b504fbf1bac79d55e083a9b46c0f35798d80e31d37a418",
+      "signedBy": "9DC858229FC7DD38854AE2D88D81803C0EBFCD88",
+      "url": "https://download.docker.com/linux/debian/dists/trixie"
+    },
+    "security": {
+      "date": "Thu, 31 Dec 2026 10:12:39 UTC",
+      "inReleaseSha256": "4e8a7bc6053be372fd734f7209d5b7d7cdb53cb0433efc7e9f2356641822a4e7",
+      "indexSha256": "4c1604d07b9ff1957b0672751c237f1ebc3aec29e0a51422b17f109c20277520",
+      "signedBy": "5E04A1E3223A19A20706E20F9904613D4CCE68C6",
+      "url": "https://deb.debian.org/debian-security/dists/trixie-security"
+    }
+  }
+}

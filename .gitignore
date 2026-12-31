@@ -1,0 +1,6 @@
+__pycache__/
+*.qcow2
+*.vhdx
+*.vhdx.gz
+*.deb
+.membrane-cache/
