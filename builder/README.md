@@ -61,7 +61,6 @@ MEMBRANE_BACKEND=loop MEMBRANE_OFFLINE=1 \
 The loop backend mounts only byte ranges from a disposable raw copy of
 the verified QCOW2. Both backends mount partition 1 as root and partition
 15 read-only at `/boot/efi`. Neither backend boots the release disk.
-The legacy BusyBox WSL rootfs workflow is independent of this build method.
 
 ## Checks and outputs
 
